@@ -19,7 +19,14 @@ jobs:
           script: |
             set -e
 
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
             cd /home/ubuntu/signin/backend
+
+            echo "Checking Node and npm..."
+            node -v
+            npm -v
 
             echo "Pulling latest backend code..."
             git pull origin main
